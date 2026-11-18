@@ -14,7 +14,8 @@
 		"nightShiftActive": "Night shift active",
 		"dayShiftActive": "Day shift active",
 		"totalDownloadSpeed": "Total download speed",
-		"totalUploadSpeed": "Total upload speed"
+		"totalUploadSpeed": "Total upload speed",
+		"balanceHint": "Total downloaded: {downloaded} · total uploaded: {uploaded} — {percent}% given back"
 	},
 	"search": {
 		"placeholder": "Search torrents…"
@@ -144,6 +145,7 @@
 		"language": "Language",
 		"compactView": "Compact view",
 		"showFreeSpace": "Show free space in header",
+		"showBalance": "Show download and upload balance in header",
 		"docs": "Documentation",
 		"close": "Close",
 		"backToTorrents": "Back to torrent list",

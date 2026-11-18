@@ -14,7 +14,8 @@
 		"nightShiftActive": "Nachtschicht aktiv",
 		"dayShiftActive": "Tagschicht aktiv",
 		"totalDownloadSpeed": "Gesamte Download-Geschwindigkeit",
-		"totalUploadSpeed": "Gesamte Upload-Geschwindigkeit"
+		"totalUploadSpeed": "Gesamte Upload-Geschwindigkeit",
+		"balanceHint": "Insgesamt heruntergeladen: {downloaded} · insgesamt hochgeladen: {uploaded} — {percent} % zurückgegeben"
 	},
 	"search": {
 		"placeholder": "Torrents suchen…"
@@ -144,6 +145,7 @@
 		"language": "Sprache",
 		"compactView": "Kompakte Ansicht",
 		"showFreeSpace": "Freien Speicher im Header anzeigen",
+		"showBalance": "Download- und Upload-Bilanz im Header anzeigen",
 		"docs": "Dokumentation",
 		"close": "Schließen",
 		"backToTorrents": "Zurück zur Torrent-Liste",

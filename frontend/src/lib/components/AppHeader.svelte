@@ -23,6 +23,7 @@
 	import { settingsStore } from '$lib/settings.svelte.js';
 	import { connectivity } from '$lib/connectivity.svelte.js';
 	import { formatSize, formatDateTime } from '$lib/format.js';
+	import { balance, fillPercent } from '$lib/balance.js';
 	import { failText } from '$lib/offline.js';
 
 	const FREE_SPACE_INTERVAL = 20_000;
@@ -36,6 +37,9 @@
 	const totalUploadSpeed = $derived(
 		torrentStore.torrents.reduce((sum, t) => sum + t.rateUpload, 0)
 	);
+	const totalBalance = $derived(balance(torrentStore.torrents));
+	const balanceFill = $derived(fillPercent(totalBalance));
+	const balancePercent = $derived(Math.round(totalBalance.ratio * 100));
 
 	let freeSpaceTimer: ReturnType<typeof setInterval> | null = null;
 
@@ -68,9 +72,11 @@
 	<!--
 		На узком экране название, бейджи и кнопки в одну строку не помещаются и
 		налезают друг на друга, поэтому бейджи переносятся во вторую строку
-		(`order-last w-full`), а с sm возвращаются в общий ряд.
+		(`order-last w-full`), а с md возвращаются в общий ряд.
+		Высота задана через min-h, а не h: если ряд всё же не помещается,
+		он переносится, а не обрезает кнопку «Добавить».
 	-->
-	<div class="max-w-3xl mx-auto px-4 sm:px-6 py-2 sm:py-0 sm:h-14 flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-2">
+	<div class="max-w-3xl mx-auto px-4 sm:px-6 py-2 sm:min-h-14 flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-2">
 		<a href="/" class="flex items-center gap-2.5 min-w-0">
 			<div class="size-7 rounded-lg bg-primary flex items-center justify-center flex-shrink-0">
 				<span class="text-primary-foreground font-bold text-sm leading-none font-display">T</span>
@@ -79,7 +85,7 @@
 		</a>
 
 		<div
-			class="order-last w-full sm:order-none sm:w-auto sm:mr-auto flex items-center gap-2.5 min-w-0 overflow-x-auto no-scrollbar"
+			class="order-last w-full md:order-none md:w-auto md:flex-1 flex items-center gap-2.5 min-w-0 overflow-x-auto no-scrollbar"
 		>
 			{#if settingsStore.showFreeSpace && downloadDirStore.defaultFreeSpace !== null}
 				<Hint
@@ -132,7 +138,7 @@
 					disabled={pauseStore.busy || connectivity.offline}
 					aria-label={$tt(pauseStore.paused ? 'globalPause.resume' : 'globalPause.pause')}
 					aria-pressed={pauseStore.paused}
-					class="ml-auto sm:ml-0 h-8 rounded-lg flex flex-shrink-0 items-center justify-center transition-colors disabled:opacity-50 {pauseStore.paused
+					class="ml-auto md:ml-0 h-8 rounded-lg flex flex-shrink-0 items-center justify-center transition-colors disabled:opacity-50 {pauseStore.paused
 						? 'w-8 bg-amber-500/10 text-amber-600 dark:text-amber-400 ring-1 ring-amber-500/30 hover:bg-amber-500/15'
 						: 'w-8 text-muted-foreground hover:text-foreground hover:bg-accent'}"
 				>
@@ -180,6 +186,42 @@
 			</Button>
 		</Hint>
 	</div>
+
+	<!--
+		Суммарный баланс скачанного и отданного. Отдельной полосой под шапкой, а не
+		бейджем в ряду: в строку он не влезает и ломает раскладку кнопок.
+	-->
+	{#if settingsStore.showBalance && (totalBalance.downloaded > 0 || totalBalance.uploaded > 0)}
+		<div class="border-t border-border/50 bg-muted/30">
+			<Hint
+				text={$tt('header.balanceHint', {
+					values: {
+						downloaded: formatSize(totalBalance.downloaded, $tt),
+						uploaded: formatSize(totalBalance.uploaded, $tt),
+						percent: balancePercent,
+					},
+				})}
+				side="bottom"
+				class="max-w-3xl mx-auto px-4 sm:px-6 py-1.5 flex items-center gap-2 text-xs font-medium text-muted-foreground tabular-nums"
+			>
+				<span class="inline-flex items-center gap-1 flex-shrink-0">
+					<ArrowDownIcon class="size-3.5 flex-shrink-0" />
+					{formatSize(totalBalance.downloaded, $tt)}
+				</span>
+				<span class="inline-flex items-center gap-1 flex-shrink-0">
+					<ArrowUpIcon class="size-3.5 flex-shrink-0" />
+					{formatSize(totalBalance.uploaded, $tt)}
+				</span>
+				<span class="flex-1 min-w-8 h-1.5 overflow-hidden rounded-full bg-muted-foreground/20">
+					<span
+						class="block h-full rounded-full bg-muted-foreground/50 transition-[width] duration-700 ease-out"
+						style="width: {balanceFill}%"
+					></span>
+				</span>
+				<span class="flex-shrink-0">{balancePercent}%</span>
+			</Hint>
+		</div>
+	{/if}
 
 	{#if connectivity.offline}
 		<div class="border-t border-amber-500/20 bg-amber-500/10 text-amber-700 dark:text-amber-300">

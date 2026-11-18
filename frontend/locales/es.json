@@ -14,7 +14,8 @@
 		"nightShiftActive": "Turno nocturno activo",
 		"dayShiftActive": "Turno diurno activo",
 		"totalDownloadSpeed": "Velocidad total de descarga",
-		"totalUploadSpeed": "Velocidad total de subida"
+		"totalUploadSpeed": "Velocidad total de subida",
+		"balanceHint": "Total descargado: {downloaded} · total subido: {uploaded} — {percent}% devuelto"
 	},
 	"search": {
 		"placeholder": "Buscar torrents…"
@@ -144,6 +145,7 @@
 		"language": "Idioma",
 		"compactView": "Vista compacta",
 		"showFreeSpace": "Mostrar espacio libre en el encabezado",
+		"showBalance": "Mostrar el balance de descarga y subida en el encabezado",
 		"docs": "Documentación",
 		"close": "Cerrar",
 		"backToTorrents": "Volver a la lista de torrents",

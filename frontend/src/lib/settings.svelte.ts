@@ -5,6 +5,7 @@ import type { ServerConfig, ShiftName, UISettings } from './types.js';
 
 const COMPACT_STORAGE_KEY = 'transmitter-compact';
 const FREE_SPACE_STORAGE_KEY = 'transmitter-show-free-space';
+const BALANCE_STORAGE_KEY = 'transmitter-show-balance';
 const SETTINGS_CACHE_KEY = 'settings';
 const SERVER_CONFIG_CACHE_KEY = 'server_config';
 
@@ -46,6 +47,8 @@ const ACTIVE_SHIFT_CHECK_INTERVAL = 30_000;
 class SettingsStore {
 	compactView = $state(false);
 	showFreeSpace = $state(true);
+	/** Полоса суммарного баланса скачанного и отданного под шапкой. */
+	showBalance = $state(true);
 
 	/** Версия приложения (semver + короткий git-хэш билда), приходит с сервера. */
 	version = $state('');
@@ -90,6 +93,7 @@ class SettingsStore {
 	constructor() {
 		this.compactView = localStorage.getItem(COMPACT_STORAGE_KEY) === '1';
 		this.showFreeSpace = localStorage.getItem(FREE_SPACE_STORAGE_KEY) !== '0';
+		this.showBalance = localStorage.getItem(BALANCE_STORAGE_KEY) !== '0';
 		// Последние серверные настройки: нужны в офлайне и до ответа /api/settings.
 		const cached = readCache<UISettings>(SETTINGS_CACHE_KEY);
 		if (cached) this.#apply(cached.data);
@@ -112,6 +116,11 @@ class SettingsStore {
 	setShowFreeSpace(enabled: boolean) {
 		this.showFreeSpace = enabled;
 		localStorage.setItem(FREE_SPACE_STORAGE_KEY, enabled ? '1' : '0');
+	}
+
+	setShowBalance(enabled: boolean) {
+		this.showBalance = enabled;
+		localStorage.setItem(BALANCE_STORAGE_KEY, enabled ? '1' : '0');
 	}
 
 	requestAdd() {

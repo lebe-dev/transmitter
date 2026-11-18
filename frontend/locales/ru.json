@@ -14,7 +14,8 @@
 		"nightShiftActive": "Ночная смена активна",
 		"dayShiftActive": "Дневная смена активна",
 		"totalDownloadSpeed": "Суммарная скорость скачивания",
-		"totalUploadSpeed": "Суммарная скорость отдачи"
+		"totalUploadSpeed": "Суммарная скорость отдачи",
+		"balanceHint": "Всего скачано: {downloaded} · всего отдано: {uploaded} — отдано {percent}%"
 	},
 	"search": {
 		"placeholder": "Поиск торрентов…"
@@ -144,6 +145,7 @@
 		"language": "Язык",
 		"compactView": "Компактный вид",
 		"showFreeSpace": "Показывать свободное место в шапке",
+		"showBalance": "Показывать баланс скачанного и отданного в шапке",
 		"docs": "Документация",
 		"close": "Закрыть",
 		"backToTorrents": "Назад к списку торрентов",

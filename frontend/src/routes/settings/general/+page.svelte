@@ -114,6 +114,17 @@
 				{$tt('settings.showFreeSpace')}
 			</label>
 		</div>
+
+		<div class="flex items-center gap-3">
+			<Checkbox
+				id="show-balance"
+				checked={settingsStore.showBalance}
+				onCheckedChange={(v) => settingsStore.setShowBalance(v)}
+			/>
+			<label for="show-balance" class="text-sm font-medium cursor-pointer select-none">
+				{$tt('settings.showBalance')}
+			</label>
+		</div>
 	</div>
 
 	<Separator />
