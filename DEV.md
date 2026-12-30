@@ -179,7 +179,7 @@ just docker-build   # multi-platform build for ARMv7 (Raspberry Pi 2)
 | Single binary, two modes | Shared codebase (`transmission client`, `config`). Two containers from one image. Can run locally without Docker |
 | Long polling for bot | No external URL needed (webhooks require HTTPS domain). Pi is home network — no public IP |
 | Client-side sorting | Transmission returns all torrents in one call (<1 KB per torrent). Even 500 torrents = <500 KB. Server pagination unnecessary |
-| Custom RPC client | Transmission JSON-RPC is simple (6 whitelisted methods). External library adds dependency with little benefit. Full control over retry, timeout, logging, singleflight |
+| Custom RPC client | Transmission JSON-RPC is simple (9 whitelisted methods). External library adds dependency with little benefit. Full control over retry, timeout, logging, singleflight |
 | `network_mode: host` | Transmission runs at localhost on Pi. Host networking removes extra NAT layer |
 | stdlib `net/http` | Lightweight, no framework overhead. Sufficient for simple proxy service |
 | `telebot.v4` | Minimal, clean long polling implementation |
@@ -204,7 +204,7 @@ The proxy layer performs these tasks:
 4. Caches Session ID in memory (`atomic.Value` with singleflight)
 5. Returns Transmission response to client unmodified
 
-**Allowed RPC methods (whitelist):** `torrent-get`, `torrent-add`, `torrent-start`, `torrent-stop`, `torrent-remove`, `session-get`
+**Allowed RPC methods (whitelist):** `torrent-get`, `torrent-add`, `torrent-start`, `torrent-stop`, `torrent-remove`, `torrent-set`, `session-get`, `session-stats`, `free-space`
 
 **Torrent fields returned by `torrent-get`:** `id, name, status, percentDone, totalSize, rateDownload, rateUpload, addedDate, eta, hashString, downloadDir, error, errorString`
 
@@ -236,7 +236,10 @@ Svelte calls `POST /api/rpc` with JSON-RPC payload. Used Transmission methods:
 | `torrent-start` | Resume. Argument: `ids` |
 | `torrent-stop` | Pause. Argument: `ids` |
 | `torrent-remove` | Delete. Arguments: `ids`, `delete-local-data` |
-| `session-get` | Session info (`download-dir`, `version`) for healthcheck and UI |
+| `torrent-set` | Select files. Arguments: `ids`, `files-wanted`, `files-unwanted` |
+| `session-get` | Session info (`download-dir`, `download-dir-free-space`, `version`) for healthcheck and UI |
+| `session-stats` | Cumulative all-time transfer totals (`cumulative-stats.downloadedBytes`, `cumulative-stats.uploadedBytes`) for the header balance |
+| `free-space` | Free disk space. Argument: `path`; returns `size-bytes` |
 
 ## Security
 

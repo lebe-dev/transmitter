@@ -10,7 +10,7 @@ Transmitter kommuniziert mit Transmission ausschließlich über die **Serverseit
 Browser → POST /api/rpc → Transmitter-Dienst (Auth + Whitelist) → Transmission RPC
 ```
 
-Der Proxy erzwingt eine **Methoden-Whitelist**: nur `torrent-get`, `torrent-add`, `torrent-start`, `torrent-stop`, `torrent-remove` und `session-get` werden weitergeleitet. Alle anderen Methoden werden mit `403` abgelehnt.
+Der Proxy erzwingt eine **Methoden-Whitelist**: nur `torrent-get`, `torrent-add`, `torrent-start`, `torrent-stop`, `torrent-remove`, `torrent-set`, `session-get`, `session-stats` und `free-space` werden weitergeleitet. Alle anderen Methoden werden mit `403` abgelehnt.
 
 ## Erforderlich: RPC-Authentifizierung aktivieren
 

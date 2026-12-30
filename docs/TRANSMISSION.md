@@ -10,7 +10,7 @@ Transmitter talks to Transmission exclusively from the **server side** — crede
 Browser → POST /api/rpc → Transmitter service (auth + whitelist) → Transmission RPC
 ```
 
-The proxy enforces a **method whitelist**: only `torrent-get`, `torrent-add`, `torrent-start`, `torrent-stop`, `torrent-remove`, and `session-get` are forwarded. All other methods are rejected with `403`.
+The proxy enforces a **method whitelist**: only `torrent-get`, `torrent-add`, `torrent-start`, `torrent-stop`, `torrent-remove`, `torrent-set`, `session-get`, `session-stats`, and `free-space` are forwarded. All other methods are rejected with `403`.
 
 ## Required: Enable RPC Authentication
 

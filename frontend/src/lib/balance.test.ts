@@ -1,51 +1,24 @@
 import { describe, it, expect } from 'vitest';
-import { balance, fillPercent } from './balance.js';
-import type { Torrent } from './types.js';
+import { balanceFromTotals, fillPercent } from './balance.js';
 
-function torrent(patch: Partial<Torrent> = {}): Torrent {
-	return {
-		id: 1,
-		name: 't',
-		status: 6,
-		percentDone: 1,
-		totalSize: 1000,
-		rateDownload: 0,
-		rateUpload: 0,
-		addedDate: 0,
-		eta: -1,
-		hashString: 'h',
-		downloadDir: '/downloads',
-		error: 0,
-		errorString: '',
-		uploadedEver: 0,
-		downloadedEver: 0,
-		uploadRatio: -1,
-		labels: [],
-		...patch,
-	};
-}
-
-describe('balance', () => {
-	it('sums downloaded and uploaded over all torrents', () => {
-		const b = balance([
-			torrent({ downloadedEver: 1000, uploadedEver: 1500 }),
-			torrent({ downloadedEver: 500, uploadedEver: 0 }),
-		]);
+describe('balanceFromTotals', () => {
+	it('computes ratio from cumulative totals', () => {
+		const b = balanceFromTotals(1500, 1500);
 		expect(b.downloaded).toBe(1500);
 		expect(b.uploaded).toBe(1500);
 		expect(b.ratio).toBe(1);
 	});
 
 	it('reports a ratio below one while the debt is not repaid', () => {
-		expect(balance([torrent({ downloadedEver: 2000, uploadedEver: 500 })]).ratio).toBe(0.25);
+		expect(balanceFromTotals(2000, 500).ratio).toBe(0.25);
 	});
 
-	it('is all zeros for an empty list', () => {
-		expect(balance([])).toEqual({ downloaded: 0, uploaded: 0, ratio: 0 });
+	it('is all zeros when nothing was transferred', () => {
+		expect(balanceFromTotals(0, 0)).toEqual({ downloaded: 0, uploaded: 0, ratio: 0 });
 	});
 
 	it('does not divide by zero when nothing was downloaded', () => {
-		expect(balance([torrent({ downloadedEver: 0, uploadedEver: 100 })]).ratio).toBe(0);
+		expect(balanceFromTotals(0, 100).ratio).toBe(0);
 	});
 });
 

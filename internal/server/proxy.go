@@ -35,6 +35,7 @@ var allowedMethods = map[string]bool{
 	"torrent-remove": true,
 	"torrent-set":    true,
 	"session-get":    true,
+	"session-stats":  true,
 	"free-space":     true,
 }
 

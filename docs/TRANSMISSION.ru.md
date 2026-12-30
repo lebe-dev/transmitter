@@ -10,7 +10,7 @@ Transmitter общается с Transmission исключительно на **�
 Браузер → POST /api/rpc → Сервис Transmitter (аутентификация + белый список) → Transmission RPC
 ```
 
-Прокси применяет **белый список методов**: пропускаются только `torrent-get`, `torrent-add`, `torrent-start`, `torrent-stop`, `torrent-remove` и `session-get`. Все остальные методы отклоняются с кодом `403`.
+Прокси применяет **белый список методов**: пропускаются только `torrent-get`, `torrent-add`, `torrent-start`, `torrent-stop`, `torrent-remove`, `torrent-set`, `session-get`, `session-stats` и `free-space`. Все остальные методы отклоняются с кодом `403`.
 
 ## Обязательно: включите аутентификацию RPC
 

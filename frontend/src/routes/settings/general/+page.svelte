@@ -125,6 +125,17 @@
 				{$tt('settings.showBalance')}
 			</label>
 		</div>
+
+		<div class="flex items-center gap-3">
+			<Checkbox
+				id="show-memo"
+				checked={settingsStore.showMemo}
+				onCheckedChange={(v) => settingsStore.setShowMemo(v)}
+			/>
+			<label for="show-memo" class="text-sm font-medium cursor-pointer select-none">
+				{$tt('settings.showMemo')}
+			</label>
+		</div>
 	</div>
 
 	<Separator />

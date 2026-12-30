@@ -146,6 +146,7 @@
 		"compactView": "Compact view",
 		"showFreeSpace": "Show free space in header",
 		"showBalance": "Show download and upload balance in header",
+		"showMemo": "Show notes block on main screen",
 		"docs": "Documentation",
 		"close": "Close",
 		"backToTorrents": "Back to torrent list",

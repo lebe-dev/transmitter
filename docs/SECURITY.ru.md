@@ -32,8 +32,8 @@ Transmitter разработан для **развёртывания в дома
 
 ## Валидация запросов
 
-- **Белый список RPC:** разрешены только 6 методов:
-  - `torrent-get`, `torrent-add`, `torrent-start`, `torrent-stop`, `torrent-remove`, `session-get`
+- **Белый список RPC:** разрешены только 9 методов:
+  - `torrent-get`, `torrent-add`, `torrent-start`, `torrent-stop`, `torrent-remove`, `torrent-set`, `session-get`, `session-stats`, `free-space`
 - **Ограничение размера запроса:** максимум 1 МБ (защита от DoS)
 - Прямая передача JSON-RPC (пользовательский ввод в RPC-вызовах только в данных торрента)
 

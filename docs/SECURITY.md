@@ -32,8 +32,8 @@ Transmitter is designed for **home network deployment** where all users are trus
 
 ## Request Validation
 
-- **RPC whitelist:** only 6 methods allowed:
-  - `torrent-get`, `torrent-add`, `torrent-start`, `torrent-stop`, `torrent-remove`, `session-get`
+- **RPC whitelist:** only 9 methods allowed:
+  - `torrent-get`, `torrent-add`, `torrent-start`, `torrent-stop`, `torrent-remove`, `torrent-set`, `session-get`, `session-stats`, `free-space`
 - **Request size limit:** 1 MB max payload (prevents DoS)
 - Raw JSON-RPC forwarding (no user input in RPC calls except torrent data)
 

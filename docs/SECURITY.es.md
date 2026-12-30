@@ -32,8 +32,8 @@ Transmitter está diseñado para **implementación en red doméstica** donde tod
 
 ## Validación de solicitudes
 
-- **Lista blanca RPC:** solo se permiten 6 métodos:
-  - `torrent-get`, `torrent-add`, `torrent-start`, `torrent-stop`, `torrent-remove`, `session-get`
+- **Lista blanca RPC:** solo se permiten 9 métodos:
+  - `torrent-get`, `torrent-add`, `torrent-start`, `torrent-stop`, `torrent-remove`, `torrent-set`, `session-get`, `session-stats`, `free-space`
 - **Límite de tamaño de solicitud:** máximo 1 MB (previene DoS)
 - Reenvío directo de JSON-RPC (sin entrada de usuario en llamadas RPC excepto datos del torrent)
 

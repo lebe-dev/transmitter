@@ -19,11 +19,11 @@
 
 	import { Button } from '$lib/components/ui/button/index.js';
 	import Hint from '$lib/components/Hint.svelte';
-	import { downloadDirStore, pauseStore, torrentStore } from '$lib/stores.svelte.js';
+	import { downloadDirStore, pauseStore, sessionStatsStore, torrentStore } from '$lib/stores.svelte.js';
 	import { settingsStore } from '$lib/settings.svelte.js';
 	import { connectivity } from '$lib/connectivity.svelte.js';
 	import { formatSize, formatDateTime } from '$lib/format.js';
-	import { balance, fillPercent } from '$lib/balance.js';
+	import { balanceFromTotals, fillPercent } from '$lib/balance.js';
 	import { failText } from '$lib/offline.js';
 
 	const FREE_SPACE_INTERVAL = 20_000;
@@ -37,7 +37,9 @@
 	const totalUploadSpeed = $derived(
 		torrentStore.torrents.reduce((sum, t) => sum + t.rateUpload, 0)
 	);
-	const totalBalance = $derived(balance(torrentStore.torrents));
+	const totalBalance = $derived(
+		balanceFromTotals(sessionStatsStore.downloaded, sessionStatsStore.uploaded)
+	);
 	const balanceFill = $derived(fillPercent(totalBalance));
 	const balancePercent = $derived(Math.round(totalBalance.ratio * 100));
 
@@ -58,8 +60,12 @@
 	onMount(() => {
 		void downloadDirStore.init();
 		void pauseStore.init();
+		void sessionStatsStore.init();
 		freeSpaceTimer = setInterval(() => {
-			if (!document.hidden) void downloadDirStore.refreshFreeSpace();
+			if (!document.hidden) {
+				void downloadDirStore.refreshFreeSpace();
+				if (settingsStore.showBalance) void sessionStatsStore.refresh();
+			}
 		}, FREE_SPACE_INTERVAL);
 	});
 

@@ -6,6 +6,7 @@ import type { ServerConfig, ShiftName, UISettings } from './types.js';
 const COMPACT_STORAGE_KEY = 'transmitter-compact';
 const FREE_SPACE_STORAGE_KEY = 'transmitter-show-free-space';
 const BALANCE_STORAGE_KEY = 'transmitter-show-balance';
+const MEMO_STORAGE_KEY = 'transmitter-show-memo';
 const SETTINGS_CACHE_KEY = 'settings';
 const SERVER_CONFIG_CACHE_KEY = 'server_config';
 
@@ -49,6 +50,8 @@ class SettingsStore {
 	showFreeSpace = $state(true);
 	/** Полоса суммарного баланса скачанного и отданного под шапкой. */
 	showBalance = $state(true);
+	/** Блок глобальных заметок на главном экране. */
+	showMemo = $state(false);
 
 	/** Версия приложения (semver + короткий git-хэш билда), приходит с сервера. */
 	version = $state('');
@@ -94,6 +97,7 @@ class SettingsStore {
 		this.compactView = localStorage.getItem(COMPACT_STORAGE_KEY) === '1';
 		this.showFreeSpace = localStorage.getItem(FREE_SPACE_STORAGE_KEY) !== '0';
 		this.showBalance = localStorage.getItem(BALANCE_STORAGE_KEY) !== '0';
+		this.showMemo = localStorage.getItem(MEMO_STORAGE_KEY) === '1';
 		// Последние серверные настройки: нужны в офлайне и до ответа /api/settings.
 		const cached = readCache<UISettings>(SETTINGS_CACHE_KEY);
 		if (cached) this.#apply(cached.data);
@@ -121,6 +125,11 @@ class SettingsStore {
 	setShowBalance(enabled: boolean) {
 		this.showBalance = enabled;
 		localStorage.setItem(BALANCE_STORAGE_KEY, enabled ? '1' : '0');
+	}
+
+	setShowMemo(enabled: boolean) {
+		this.showMemo = enabled;
+		localStorage.setItem(MEMO_STORAGE_KEY, enabled ? '1' : '0');
 	}
 
 	requestAdd() {

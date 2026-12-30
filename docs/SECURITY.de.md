@@ -32,8 +32,8 @@ Transmitter ist für die **Heimnetzwerk-Bereitstellung** konzipiert, bei der all
 
 ## Anfragenvalidierung
 
-- **RPC-Whitelist:** nur 6 Methoden erlaubt:
-  - `torrent-get`, `torrent-add`, `torrent-start`, `torrent-stop`, `torrent-remove`, `session-get`
+- **RPC-Whitelist:** nur 9 Methoden erlaubt:
+  - `torrent-get`, `torrent-add`, `torrent-start`, `torrent-stop`, `torrent-remove`, `torrent-set`, `session-get`, `session-stats`, `free-space`
 - **Anfragegrößenlimit:** max. 1 MB Payload (verhindert DoS)
 - Direktes JSON-RPC-Weiterleiten (kein Benutzereingabe in RPC-Aufrufen außer Torrent-Daten)
 

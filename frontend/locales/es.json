@@ -146,6 +146,7 @@
 		"compactView": "Vista compacta",
 		"showFreeSpace": "Mostrar espacio libre en el encabezado",
 		"showBalance": "Mostrar el balance de descarga y subida en el encabezado",
+		"showMemo": "Mostrar bloque de notas en la pantalla principal",
 		"docs": "Documentación",
 		"close": "Cerrar",
 		"backToTorrents": "Volver a la lista de torrents",
