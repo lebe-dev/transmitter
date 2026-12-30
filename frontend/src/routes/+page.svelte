@@ -769,7 +769,9 @@
 	<div class="flex-1 w-full max-w-3xl mx-auto page-surface border-x border-border/50 px-4 sm:px-6 py-4 flex flex-col gap-4">
 
 		<!-- Notes -->
-		<MemoPad />
+		{#if settingsStore.showMemo}
+			<MemoPad />
+		{/if}
 
 		<!-- Search -->
 		<div class="relative">

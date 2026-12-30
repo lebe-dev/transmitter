@@ -70,6 +70,15 @@ export async function getSession(): Promise<{
 	return rpc('session-get');
 }
 
+export async function getSessionStats(): Promise<{
+	'cumulative-stats': {
+		downloadedBytes: number;
+		uploadedBytes: number;
+	};
+}> {
+	return rpc('session-stats');
+}
+
 export async function getFreeSpace(path: string): Promise<number> {
 	const data = await rpc<{ 'size-bytes': number }>('free-space', { path });
 	return data['size-bytes'];

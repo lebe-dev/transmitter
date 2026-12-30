@@ -1,4 +1,4 @@
-import { getTorrents, getSession, getNotes, setNote, getMemo, setMemo, getGlobalPause, setGlobalPause } from './api.js';
+import { getTorrents, getSession, getSessionStats, getNotes, setNote, getMemo, setMemo, getGlobalPause, setGlobalPause } from './api.js';
 import { undergiven } from './impact.js';
 import { matchesSearch, missingSubs, unwatched } from './movie.js';
 import { movieStore } from './movies.svelte.js';
@@ -483,6 +483,53 @@ class DownloadDirStore {
 }
 
 export const downloadDirStore = new DownloadDirStore();
+
+// ── Session stats (cumulative all-time downloaded/uploaded) ──────────────
+
+const SESSION_STATS_CACHE_KEY = 'session_stats';
+
+type CumulativeStats = { downloaded: number; uploaded: number };
+
+class SessionStatsStore {
+	downloaded = $state(0);
+	uploaded = $state(0);
+
+	constructor() {
+		const cached = readCache<CumulativeStats>(SESSION_STATS_CACHE_KEY);
+		if (cached) {
+			this.downloaded = cached.data.downloaded;
+			this.uploaded = cached.data.uploaded;
+		}
+		connectivity.onReconnect(() => void this.refresh());
+	}
+
+	#inited = false;
+
+	/** Идемпотентно: шапка вызывает init() при монтировании. */
+	async init() {
+		if (this.#inited) return;
+		this.#inited = true;
+		await this.refresh();
+	}
+
+	async refresh() {
+		try {
+			const stats = await getSessionStats();
+			const cumulative = stats['cumulative-stats'];
+			if (!cumulative) return;
+			this.downloaded = cumulative.downloadedBytes;
+			this.uploaded = cumulative.uploadedBytes;
+			writeCache<CumulativeStats>(SESSION_STATS_CACHE_KEY, {
+				downloaded: this.downloaded,
+				uploaded: this.uploaded,
+			});
+		} catch {
+			// leave the last known value in place on transient failures
+		}
+	}
+}
+
+export const sessionStatsStore = new SessionStatsStore();
 
 // ── Expanded directories per torrent (localStorage) ──────────────────────
 

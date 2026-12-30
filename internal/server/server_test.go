@@ -51,6 +51,30 @@ func TestProxyHandlerAllowedMethod(t *testing.T) {
 	}
 }
 
+func TestProxyHandlerAllowsSessionStats(t *testing.T) {
+	client := backend(t, func(method string, _ []byte) transmission.RPCResponse {
+		if method != "session-stats" {
+			t.Errorf("unexpected upstream method: %q", method)
+		}
+		return transmission.RPCResponse{
+			Result:    "success",
+			Arguments: json.RawMessage(`{"cumulative-stats":{"downloadedBytes":1000,"uploadedBytes":2000}}`),
+		}
+	})
+
+	h := ProxyHandler(client, AutoPriorityConfig{}, 1024, nil, nil)
+	req := httptest.NewRequest(http.MethodPost, "/api/rpc", strings.NewReader(`{"method":"session-stats"}`))
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want 200", rec.Code)
+	}
+	if !strings.Contains(rec.Body.String(), `"cumulative-stats"`) {
+		t.Errorf("body = %q, want cumulative-stats in response", rec.Body.String())
+	}
+}
+
 func TestProxyHandlerBlockedMethod(t *testing.T) {
 	client := backend(t, func(string, []byte) transmission.RPCResponse {
 		t.Fatal("upstream must not be called for blocked method")

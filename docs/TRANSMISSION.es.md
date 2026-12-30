@@ -10,7 +10,7 @@ Transmitter se comunica con Transmission exclusivamente desde el **lado del serv
 Navegador → POST /api/rpc → Servicio Transmitter (auth + lista blanca) → Transmission RPC
 ```
 
-El proxy aplica una **lista blanca de métodos**: solo se reenvían `torrent-get`, `torrent-add`, `torrent-start`, `torrent-stop`, `torrent-remove` y `session-get`. El resto de métodos se rechazan con `403`.
+El proxy aplica una **lista blanca de métodos**: solo se reenvían `torrent-get`, `torrent-add`, `torrent-start`, `torrent-stop`, `torrent-remove`, `torrent-set`, `session-get`, `session-stats` y `free-space`. El resto de métodos se rechazan con `403`.
 
 ## Obligatorio: habilitar autenticación RPC
 

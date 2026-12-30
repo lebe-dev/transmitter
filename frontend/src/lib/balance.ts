@@ -1,6 +1,4 @@
-import type { Torrent } from './types.js';
-
-/** Суммарный баланс скачанного и отданного по всем раздачам. */
+/** Суммарный баланс скачанного и отданного за всё время. */
 export interface Balance {
 	downloaded: number;
 	uploaded: number;
@@ -8,13 +6,7 @@ export interface Balance {
 	ratio: number;
 }
 
-export function balance(torrents: Torrent[]): Balance {
-	let downloaded = 0;
-	let uploaded = 0;
-	for (const t of torrents) {
-		downloaded += t.downloadedEver;
-		uploaded += t.uploadedEver;
-	}
+export function balanceFromTotals(downloaded: number, uploaded: number): Balance {
 	return { downloaded, uploaded, ratio: downloaded > 0 ? uploaded / downloaded : 0 };
 }
 
